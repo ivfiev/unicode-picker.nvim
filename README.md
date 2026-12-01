@@ -8,3 +8,5 @@
     end,
 },
 ```
+
+<img width="820" height="383" alt="image" src="https://github.com/user-attachments/assets/9f1ac3bb-efa5-42df-be70-66a8630bfb62" />

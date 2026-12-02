@@ -270,7 +270,7 @@ for symbol, name in ([=[
 😹 laughing cat tears of joy
 🙀 shocked cat weary cat
 ]=]):gmatch('(%S+) ([^\n]+)') do
-  symbols[#symbols + 1] = { symbol, name }
+  symbols[#symbols + 1] = { symbol, name, symbol .. " "  .. name }
 end
 
 local api = vim.api
@@ -297,7 +297,7 @@ function M.open()
     prompt = 'Unicode symbol',
     kind = 'unicode-symbol',
     format_item = function(entry)
-      return entry[1] .. '  ' .. entry[2]
+      return entry[3]
     end,
   }, function(entry)
     if pending ~= request then

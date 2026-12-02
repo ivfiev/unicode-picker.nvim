@@ -1,4 +1,4 @@
-local symbols = require("symbols.unicode")
+local symbols = require("unicode-picker.symbols")
 local api = vim.api
 local namespace = api.nvim_create_namespace("unicode-picker")
 local pending

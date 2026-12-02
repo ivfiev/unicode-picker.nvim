@@ -2,7 +2,7 @@
 --- @class blink.cmp.Source
 local source = {}
 
-local symbols = require("symbols.unicode")
+local symbols = require("unicode-picker.symbols")
 
 function source.new(opts)
 	local self = setmetatable({}, { __index = source })

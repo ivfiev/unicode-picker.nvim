@@ -13,10 +13,6 @@ end
 function source:get_completions(ctx, callback)
 	--- @type lsp.CompletionItem[]
 	local items = {}
-	local range = {
-		start = { line = 0, character = 0 },
-		["end"] = { line = 0, character = 0 },
-	}
 	for _, symbol in ipairs(symbols) do
 		--- @type lsp.CompletionItem
 		local item = {
@@ -24,9 +20,8 @@ function source:get_completions(ctx, callback)
 			filterText = symbol[2],
 			textEdit = {
 				newText = symbol[1],
-				range = range,
 			},
-			insertTextFormat = vim.lsp.protocol.InsertTextFormat.PlainText,
+			insertText = symbol[1],
 		}
 		table.insert(items, item)
 	end

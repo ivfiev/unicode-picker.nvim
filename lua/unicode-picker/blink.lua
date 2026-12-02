@@ -11,6 +11,9 @@ function source.new(opts)
 end
 
 function source:get_completions(ctx, callback)
+	local bounds = ctx.get_bounds(require("blink.cmp.config").completion.keyword.range)
+	local row = bounds.line_number - 1
+	local start_col = bounds.start_col - 1
 	--- @type lsp.CompletionItem[]
 	local items = {}
 	for _, symbol in ipairs(symbols) do
@@ -18,7 +21,13 @@ function source:get_completions(ctx, callback)
 		local item = {
 			label = symbol[3],
 			filterText = symbol[2],
-			insertText = symbol[1],
+			textEdit = {
+				newText = symbol[1],
+				range = {
+					start = { line = row, character = start_col },
+					["end"] = { line = row, character = start_col + bounds.length },
+				},
+			},
 		}
 		table.insert(items, item)
 	end

@@ -270,7 +270,7 @@ for symbol, name in ([=[
 😹 laughing cat tears of joy
 🙀 shocked cat weary cat
 ]=]):gmatch('(%S+) ([^\n]+)') do
-  symbols[#symbols + 1] = { symbol, name, symbol .. " "  .. name }
+  symbols[#symbols + 1] = { symbol, name, symbol .. "  " .. name }
 end
 
 local api = vim.api

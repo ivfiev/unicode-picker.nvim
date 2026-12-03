@@ -1,6 +1,7 @@
 local symbols = {}
 
-for symbol, name in
+-- A leading ! marks symbols commonly inserted after existing text.
+for postfix, symbol, name in
 	([=[
 α alpha
 β beta
@@ -193,42 +194,51 @@ for symbol, name in
 ⌉ right ceiling
 ⌊ left floor
 ⌋ right floor
-° degree
-′ prime
-″ double prime
-‴ triple prime
-₀ subscript 0 zero
-₁ subscript 1 one
-₂ subscript 2 two
-₃ subscript 3 three
-₄ subscript 4 four
-₅ subscript 5 five
-₆ subscript 6 six
-₇ subscript 7 seven
-₈ subscript 8 eight
-₉ subscript 9 nine
-ₐ subscript a
-ᵢ subscript i
-ⱼ subscript j
-ₖ subscript k
-ₘ subscript m
-ₙ subscript n
-ₓ subscript x
-ᵧ subscript y
-⁰ superscript 0 zero
-¹ superscript 1 one
-² superscript 2 squared
-³ superscript 3 cubed
-⁴ superscript 4 four
-⁵ superscript 5 five
-⁶ superscript 6 six
-⁷ superscript 7 seven
-⁸ superscript 8 eight
-⁹ superscript 9 nine
-ⁿ superscript n
-⁻ superscript minus
-⁺ superscript plus
-‰ per mille
+!° degree
+!′ prime
+!″ double prime
+!‴ triple prime
+!⁗ quadruple prime
+!‵ reversed prime
+!‶ reversed double prime
+!‷ reversed triple prime
+!₀ subscript 0 zero
+!₁ subscript 1 one
+!₂ subscript 2 two
+!₃ subscript 3 three
+!₄ subscript 4 four
+!₅ subscript 5 five
+!₆ subscript 6 six
+!₇ subscript 7 seven
+!₈ subscript 8 eight
+!₉ subscript 9 nine
+!ₐ subscript a
+!ᵢ subscript i
+!ⱼ subscript j
+!ₖ subscript k
+!ₘ subscript m
+!ₙ subscript n
+!ₓ subscript x
+!ᵧ subscript y
+!₊ subscript plus
+!₋ subscript minus
+!₌ subscript equals
+!⁰ superscript 0 zero
+!¹ superscript 1 one
+!² superscript 2 squared
+!³ superscript 3 cubed
+!⁴ superscript 4 four
+!⁵ superscript 5 five
+!⁶ superscript 6 six
+!⁷ superscript 7 seven
+!⁸ superscript 8 eight
+!⁹ superscript 9 nine
+!ⁿ superscript n
+!⁻ superscript minus
+!⁺ superscript plus
+!⁼ superscript equals
+!‰ per mille
+!‱ per ten thousand
 µ micro sign
 – en dash
 — em dash
@@ -271,9 +281,13 @@ for symbol, name in
 😻 heart eyes cat
 😹 laughing cat tears of joy
 🙀 shocked cat weary cat
-]=]):gmatch("(%S+) ([^\n]+)")
+]=]):gmatch("(!?)(%S+) ([^\n]+)")
 do
-	symbols[#symbols + 1] = { symbol, name, symbol .. "  " .. name }
+	local entry = { symbol, name, symbol .. "  " .. name }
+	if postfix == "!" then
+		entry[4] = true
+	end
+	symbols[#symbols + 1] = entry
 end
 
 return symbols

@@ -21,4 +21,4 @@ sources = {
     },
 },
 ```
-<img width="390" height="215" alt="image" src="https://github.com/user-attachments/assets/1e3708ca-5601-4168-94a7-51eabb015607" />
+<img width="375" height="220" alt="image" src="https://github.com/user-attachments/assets/b4e82a9e-c9c0-43e2-a84d-ebd75cd12e2a" />
